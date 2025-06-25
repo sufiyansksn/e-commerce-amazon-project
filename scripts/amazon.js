@@ -1,7 +1,7 @@
 
 // combain this HTML together and Put it on the web page
 
-let productsHTML = ' ';
+let productsHTML = '';
 
 // Generating HTML using JS
 products.forEach((product) => {
@@ -95,8 +95,16 @@ document.querySelectorAll('.js-add-to-cart')
           using data attribute and we click the buttton we got product name outerHeight. and then we add the product to cart */
         });
       }
-      
-      console.log(cart);
+
+      let cartQuantity = 0;
+
+      cart.forEach((item) => {
+        cartQuantity += item.quantity;
+      });
+
+      // with this we shows cart quantity interactive
+      document.querySelector('.js-cart-quantity')
+        .innerHTML = cartQuantity;
     });
   });
 
@@ -105,7 +113,6 @@ document.querySelectorAll('.js-add-to-cart')
 
             
     
-            
-
+        
 
 
