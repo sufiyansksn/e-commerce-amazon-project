@@ -1,1 +1,1 @@
-const cart = [];
+export const cart = []; // with export access the cart outside of cart.js

@@ -1,3 +1,4 @@
+import { cart } from "../data/cart.js"; //.. represents outside of folder
 
 // combain this HTML together and Put it on the web page
 
@@ -71,8 +72,9 @@ document.querySelectorAll('.js-add-to-cart')
 //loop through each of the button. 
   .forEach((button) => {            //This will give us all the AddToCart button on the page.  
     button.addEventListener('click', () => {      // click is a event that want to listen for
-      const productId = button.dataset.productId; // dataset property give us all the dta attributes that attaches 
-      
+      const productId = button.dataset.productId; // dataset property give us all the data attributes that attaches 
+      //console.log(productId);  
+
       // check product alread in the cart
       let matchingItem;
 
@@ -96,11 +98,15 @@ document.querySelectorAll('.js-add-to-cart')
         });
       }
 
+
+      
+      
       let cartQuantity = 0;
 
       cart.forEach((item) => {
         cartQuantity += item.quantity;
       });
+
 
       // with this we shows cart quantity interactive
       document.querySelector('.js-cart-quantity')
