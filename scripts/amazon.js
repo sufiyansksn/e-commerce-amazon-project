@@ -1,4 +1,6 @@
-import { cart } from "../data/cart.js"; //.. represents outside of folder
+import { cart } from '../data/cart.js'; //.. represents outside of folder
+
+import {products} from '../data/products.js';
 
 // combain this HTML together and Put it on the web page
 
