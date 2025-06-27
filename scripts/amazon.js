@@ -71,8 +71,8 @@ document.querySelector('.js-product-grid').innerHTML = productsHTML;
 function updateCartQuantity(){
   let cartQuantity = 0;
 
-  cart.forEach((cartitem) => {
-    cartQuantity += cartitem.quantity;
+  cart.forEach((cartItem) => {
+    cartQuantity += cartItem.quantity;
   });
 
 
