@@ -1,6 +1,6 @@
 import { cart, addToCart} from '../data/cart.js'; //.. represents outside of folder
-
 import {products} from '../data/products.js';
+import { formatCurrency } from './utils/money.js'; //for modules we wanna strt from current folder we start with ./
 
 
 // combain this HTML together and Put it on the web page
@@ -30,7 +30,7 @@ products.forEach((product) => {
           </div>
 
           <div class="product-price">
-            $${(product.priceCents / 100).toFixed(2)}
+            $${formatCurrency(product.priceCents)}
           </div>
 
           <div class="product-quantity-container">
