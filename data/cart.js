@@ -1,13 +1,22 @@
 import { products } from '../data/products.js';
 
 // with export access the cart outside of cart.js
-export let cart = [{
+export let cart = JSON.parse(localStorage.getItem('cart'));
+
+if (!cart) {
+  cart = [{
     productId: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
     quantity: 2
-}, {
-    productId: '15b6fc6f-327a-4ec4-896f-486349e85a3d',
-    quantity: 1
-}]; 
+  }, {
+      productId: '15b6fc6f-327a-4ec4-896f-486349e85a3d',
+      quantity: 1
+  }]; 
+}
+
+
+function saveToStorage() {
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
 
 export function addToCart(productId){
   // check product alread in the cart
@@ -32,6 +41,7 @@ export function addToCart(productId){
         using data attribute and we click the buttton we got product name outerHeight. and then we add the product to cart */
       });
     }
+    saveToStorage()
 }
 
 /* how do we remove a product from the cart
@@ -48,4 +58,6 @@ export function removeFromCart(productId){
   });
   //take a new cart and replace 
   cart = newCart;
+
+  saveToStorage()
 }
