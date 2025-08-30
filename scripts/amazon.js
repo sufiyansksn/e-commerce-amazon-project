@@ -86,8 +86,8 @@ document.querySelectorAll('.js-add-to-cart')
 //loop through each of the button. 
   .forEach((button) => {            //This will give us all the AddToCart button on the page.  
     button.addEventListener('click', () => {      // click is a event that want to listen for
-      const productId = button.dataset.productId; // dataset property give us all the data attributes that attaches 
-      addToCart(productId); // Add aproduct to our cart
+      const productId = button.dataset.productId; // dataset property give us all the data attributes that attaches, The attribute name after data- (e.g., product-id) is converted to camelCase in dataset. Hyphens are removed, and each word after a hyphen is capitalized:
+      addToCart(productId); // Add a product to our cart
       updateCartQuantity(); // And Then update Cart Quantity
     });
   });

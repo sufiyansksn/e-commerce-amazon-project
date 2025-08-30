@@ -1,0 +1,36 @@
+function addToCart(productId){
+    let matchingItem;
+
+    cart.forEach((cartItem) => {
+        if (productId === cartItem.productId){
+            matchingItem = cartItem;
+        }
+    });
+
+    // if it is in cart
+    if (matchingItem){
+        matchingItem.quantity+=1
+    }
+
+    else{
+        cart.push({
+            productId: productId,
+            quantity: 1,
+            deliveryoptionId: '1'
+        })
+    }
+}
+
+// remove a product from cart
+function removefromCart(productId){
+    const newCart = [];
+
+    cart.forEach((cartItem) => {
+        if (cartItem.productId !== productId){
+            newCart.push(cartItem);
+        }
+    });
+    cart = newCart;
+}
+
+// update delivery options

@@ -57,7 +57,7 @@ export function removeFromCart(productId){
   cart.forEach((cartItem) => {
     if (cartItem.productId !== productId){
       newCart.push(cartItem);
-    }
+    } 
   });
   //take a new cart and replace 
   cart = newCart;
