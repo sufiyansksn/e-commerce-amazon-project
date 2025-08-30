@@ -4,12 +4,8 @@ import { formatCurrency } from '../utils/money.js';
 import { hello } from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js'
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'
 import { deliveryOptions, getDeliveryOption } from '../../data/deliveryOptions.js'
+import { renderPaymentSummary } from './paymentSummary.js'
 
-hello();    
-
-const today = dayjs(); //So today now stores the current date
-const deliveryDate = today.add(7, 'days'); //The .add(7, 'days') method tells Day.js to add 7 days to the today date.
-console.log(deliveryDate.format('dddd, MMMM D'));
 
 export function renderOrderSummary(){
     // combaine html together
@@ -29,9 +25,9 @@ export function renderOrderSummary(){
 
         const deliveryOption = getDeliveryOption(deliveryOptionId);
 
-        const today = dayjs();
+        const today = dayjs(); //So today now stores the current date
         const deliveryDate = today.add(deliveryOption.deliveryDays,
-            'days'
+            'days' //The .add(7,4,1 'days') method tells Day.js to add 7,4,1 days to the today date.
         );
         const dateString = deliveryDate.format(
             'dddd, MMMM D'
@@ -141,16 +137,20 @@ export function renderOrderSummary(){
                 );
                 container.remove();
 
+                // MVC (Model View Container)
+                renderPaymentSummary()
+
             });
         });
 
-
+    //Updating the data and Re-Generating HTML for OrderSummary and for PaymentSummary
     document.querySelectorAll('.js-delivery-option')
         .forEach((element) => {
             element.addEventListener('click', () => {
                 const {productId, deliveryOptionId} = element.dataset
                 updateDeliveryOption(productId, deliveryOptionId);
                 renderOrderSummary();
+                renderPaymentSummary();
             }); 
         });
 

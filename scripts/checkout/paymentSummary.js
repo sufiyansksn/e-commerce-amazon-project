@@ -3,6 +3,7 @@ import { getProduct } from '../../data/products.js';
 import { getDeliveryOption } from '../../data/deliveryOptions.js'
 import { formatCurrency } from '../utils/money.js';
 
+// stp1: Save the Data
 export function renderPaymentSummary() {
     let productPriceCents = 0;  
     let shippingPriceCents = 0;
@@ -22,6 +23,7 @@ export function renderPaymentSummary() {
     const taxCents = totalBeforTaxCents * 0.1 ;      // 10% tax added
     const totalCents = totalBeforTaxCents + taxCents;
 
+    // step2: Generate HTML view
     const paymentSummaryHTML = `
         <div class="payment-summary-title">
             Order Summary
@@ -57,5 +59,6 @@ export function renderPaymentSummary() {
           </button>
     `;
     
+    // Make it interactive(controller)
     document.querySelector('.js-payment-summary').innerHTML = paymentSummaryHTML;
 }
