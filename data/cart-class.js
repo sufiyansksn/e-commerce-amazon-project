@@ -1,6 +1,6 @@
 class Cart {
   cartItems;
-  #localStorageKey;
+  #localStorageKey; // private property
 
   constructor(localStorageKey) {
     this.#localStorageKey = localStorageKey;
