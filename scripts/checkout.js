@@ -5,25 +5,39 @@ import { renderPaymentSummary } from './checkout/paymentSummary.js';
 import { loadProducts,loadProductsFetch } from '../data/products.js';
 import {loadCart} from '../data/cart.js'
 
+
+async function loadPage() {
+
+    await loadProductsFetch(); // we load the products and then we wait for finish
+
+    const value = await new Promise((resolve) => { // and we load the cart and also wait for it finish
+        loadCart(() => {
+            resolve('value3');
+        });
+    });
+            // after run rest of the code
+    renderOrderSummary();
+    renderPaymentSummary();
+
+}
+loadPage();
+
+
+/*
 Promise.all([
     loadProductsFetch(),
-    /*
-    new Promise((resolve) => {
-        loadProducts(() => { //1.Load the products
-            resolve();
-        });
-    }),*/
     new Promise((resolve) => {
         loadCart(() => {
             resolve();
         });
     })
-
 ]).then((value) => {
     console.log(value);
     renderOrderSummary();
     renderPaymentSummary();
 });
+*/
+
 
 /*
 new Promise((resolve) => {
